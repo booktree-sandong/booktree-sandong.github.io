@@ -6,4 +6,4 @@
 - 카드 보기 / 전체 표 보기
 - 모바일·PC 반응형, 다크 모드 지원, 홈 화면 추가(PWA) 지원
 
-배포 주소: https://ynmc80.github.io/booktree-bus/
+배포 주소: https://booktree-sandong.github.io/
