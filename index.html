@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>책나무 독서논술학원 산동점 차량 시간표</title>
+<meta name="description" content="책나무 독서논술학원 산동점 블랙·퍼플·그린 차량 시간표를 정류장별로 빠르게 확인하세요.">
+<meta name="theme-color" content="#2D5A3D" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151916" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="책나무 차량">
+<meta name="application-name" content="책나무 차량">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --surface: #FFFFFF;
+    --surface-sub: #F3EFE6;
+    --border: #E5DFD3;
+    --text: #1F2922;
+    --text-sub: #5E6A61;
+    --primary: #2D5A3D;
+    --primary-light: #EAF2EC;
+    --focus: #2D5A3D;
+    --radius: 16px;
+    --shadow: 0 2px 10px rgba(31, 41, 34, 0.06);
+
+    --bus-black-bg: #27272A;
+    --bus-purple-bg: #7C3AED;
+    --bus-green-bg: #16A34A;
+
+    --row-green: #C6EB9E;
+    --row-green-fg: #143306;
+    --row-black: #E5E7EB;
+    --row-black-fg: #18181B;
+    --row-purple: #DDD6FE;
+    --row-purple-fg: #2E1065;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151916;
+      --surface: #1E2420;
+      --surface-sub: #272F2A;
+      --border: #333D36;
+      --text: #F2F5F3;
+      --text-sub: #A8B5AB;
+      --primary: #7EC295;
+      --primary-light: #203326;
+      --focus: #7EC295;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.32);
+      --bus-black-bg: #3F3F46;
+
+      --row-green: #2C4A1C;
+      --row-green-fg: #DCF3C2;
+      --row-black: #3A3A3F;
+      --row-black-fg: #F0F0F2;
+      --row-purple: #352A5C;
+      --row-purple-fg: #E4DDFB;
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.5;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  button { font-family: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .app-shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 16px 20px;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .logo-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--primary);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+  }
+  .subtitle {
+    margin: 3px 0 0;
+    font-size: 14px;
+    color: var(--text-sub);
+    font-weight: 600;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 12px; }
+
+  /* 차량 도우미 선생님 */
+  .help-card { margin-bottom: 12px; }
+  .help-note {
+    margin: 0 0 12px;
+    font-size: 14px;
+    line-height: 1.68;
+    color: var(--text-sub);
+    word-break: keep-all;
+  }
+  .help-note strong { color: var(--text); font-weight: 800; }
+  .help-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 620px) { .help-grid { grid-template-columns: repeat(3, 1fr); } }
+  .help-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-left-width: 5px;
+    border-radius: 12px;
+    padding: 10px 13px;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .help-item:active { background: var(--surface-sub); }
+  .help-item.black { border-left-color: var(--bus-black-bg); }
+  .help-item.purple { border-left-color: var(--bus-purple-bg); }
+  .help-item.green { border-left-color: var(--bus-green-bg); }
+  .help-bus { font-size: 13.5px; font-weight: 800; }
+  .help-role { font-size: 12.5px; color: var(--text-sub); font-weight: 600; }
+  .help-tel {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+
+  /* Filters */
+  .filters { display: flex; flex-direction: column; gap: 12px; }
+  .search-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 14px 15px;
+    font-size: 16px;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .search-input::placeholder { color: var(--text-sub); opacity: 0.85; }
+  .search-input:focus { border-color: var(--primary); }
+
+  .row-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bus-color-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+  .bus-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .bus-pill.active[data-bus="all"] { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .bus-pill.active[data-bus="black"] { background: var(--bus-black-bg); color: #fff; border-color: var(--bus-black-bg); }
+  .bus-pill.active[data-bus="purple"] { background: var(--bus-purple-bg); color: #fff; border-color: var(--bus-purple-bg); }
+  .bus-pill.active[data-bus="green"] { background: var(--bus-green-bg); color: #fff; border-color: var(--bus-green-bg); }
+
+  .seg-group {
+    display: inline-flex;
+    background: var(--surface-sub);
+    padding: 3px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .seg-btn {
+    border: 0;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-sub);
+    margin: 0 0 9px;
+  }
+
+  .stop-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .stop-chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 9px 13px;
+    border-radius: 11px;
+    cursor: pointer;
+  }
+  .stop-chip.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
+    font-weight: 800;
+  }
+
+  /* Result header */
+  .result-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 2px 10px;
+  }
+  .result-title { font-size: 15.5px; font-weight: 800; }
+  .result-title .hl { color: var(--primary); }
+  .result-title .sub { font-size: 13.5px; font-weight: 600; color: var(--text-sub); }
+  .count { font-size: 13.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap; }
+
+  /* Cards */
+  .bus-results { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 760px) { .bus-results { grid-template-columns: 1fr 1fr; } }
+
+  .trip-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 15px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .trip-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .bus-badge {
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .bus-badge.black { background: var(--bus-black-bg); color: #fff; }
+  .bus-badge.purple { background: var(--bus-purple-bg); color: #fff; }
+  .bus-badge.green { background: var(--bus-green-bg); color: #fff; }
+
+  .trip-time {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .trip-stop-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .trip-route {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 6px;
+    font-size: 13.5px;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
+  .route-node {
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .route-node.hit {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 800;
+  }
+  .trip-note {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    background: var(--surface-sub);
+    border-radius: 8px;
+    padding: 4px 8px;
+    align-self: flex-start;
+  }
+
+  /* Table */
+  .table-hint { font-size: 13px; color: var(--text-sub); margin: 0 2px 8px; display: none; }
+  @media (max-width: 759px) { .table-hint { display: block; } }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    -webkit-overflow-scrolling: touch;
+  }
+  .full-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+    font-size: 13px;
+    text-align: center;
+  }
+  .full-table td {
+    border: 1px solid rgba(0, 0, 0, 0.16);
+    padding: 7px 6px;
+    vertical-align: middle;
+    min-width: 78px;
+  }
+  .full-table tr.row-green td { background: var(--row-green); color: var(--row-green-fg); }
+  .full-table tr.row-black td { background: var(--row-black); color: var(--row-black-fg); }
+  .full-table tr.row-purple td { background: var(--row-purple); color: var(--row-purple-fg); }
+  .full-table td.hit { box-shadow: inset 0 0 0 2px var(--text); font-weight: 800; }
+  .cell-time { font-weight: 800; font-size: 13px; display: block; }
+  .cell-stop { font-weight: 600; font-size: 12.5px; display: block; margin-top: 2px; }
+  .cell-bus-tag {
+    font-weight: 800;
+    font-size: 12px;
+    width: 56px;
+    min-width: 56px !important;
+    white-space: nowrap;
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-sub);
+    font-size: 15px;
+    padding: 34px 18px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    line-height: 1.7;
+  }
+
+  .footer {
+    margin-top: 20px;
+    padding: 0 4px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text-sub);
+  }
+  .footer strong { color: var(--text); font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="header">
+    <div class="logo-badge" aria-hidden="true">🌳</div>
+    <div>
+      <h1>책나무 독서논술학원 산동점 차량 시간표</h1>
+      <p class="subtitle">블랙 · 퍼플 · 그린 차량 | 정류장별 시간 안내</p>
+    </div>
+  </header>
+
+  <section class="card help-card" aria-label="차량 도우미 선생님 연락처">
+    <p class="help-note">차량 미탑승 또는 시간 변경이 있을 경우, <strong>해당 차량 도우미 선생님께 바로 연락</strong> 부탁드립니다. 빠른 확인과 원활한 차량 운행에 도움이 됩니다. 또한 차량 탑승 장소에는 차량 도착 시간에 맞추어 미리 대기할 수 있도록 지도 부탁드립니다.</p>
+    <div class="help-grid">
+      <a class="help-item black" href="tel:01022678645">
+        <span class="help-bus">🖤 블랙 차량</span>
+        <span class="help-role">도우미 선생님</span>
+        <span class="help-tel">010-2267-8645</span>
+      </a>
+      <a class="help-item purple" href="tel:01052992348">
+        <span class="help-bus">💜 퍼플 차량</span>
+        <span class="help-role">도우미 선생님</span>
+        <span class="help-tel">010-5299-2348</span>
+      </a>
+      <a class="help-item green" href="tel:01025123482">
+        <span class="help-bus">💚 그린 차량</span>
+        <span class="help-role">도우미 선생님</span>
+        <span class="help-tel">010-2512-3482</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card filters" aria-label="차량 시간표 검색 조건">
+    <input type="search" id="busSearch" class="search-input" placeholder="정류장 또는 시간 검색 (예: 우미3차, 해마루, 3:30)" aria-label="정류장 또는 시간 검색" autocomplete="off">
+    <div class="row-line">
+      <div class="bus-color-pills" role="group" aria-label="차량 색상 선택">
+        <button class="bus-pill active" data-bus="all">전체</button>
+        <button class="bus-pill" data-bus="black">⚫ 블랙</button>
+        <button class="bus-pill" data-bus="purple">🟣 퍼플</button>
+        <button class="bus-pill" data-bus="green">🟢 그린</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="보기 방식">
+        <button class="seg-btn active" data-view="cards">카드 보기</button>
+        <button class="seg-btn" data-view="table">📋 전체 표 보기</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:12px" aria-label="자주 찾는 정류장">
+    <p class="section-label">자주 찾는 정류장 <span style="font-weight:600;font-size:12.5px">누르면 바로 시간이 나와요</span></p>
+    <div class="stop-chips" id="stopChips"></div>
+  </section>
+
+  <div class="result-head">
+    <div class="result-title" id="resultTitle">전체 차량 시간표</div>
+    <div class="count" id="busCount"></div>
+  </div>
+
+  <div id="busResults" class="bus-results"></div>
+  <p class="table-hint">표를 옆으로 넘기면 전체 정류장을 볼 수 있어요.</p>
+  <div id="busTableWrap" class="table-wrap" style="display:none"></div>
+
+  <footer class="footer">
+    <p style="margin:0 0 4px">표시된 시간은 <strong>오후 기준</strong>이며, 학원 출발 노선은 학원 출발 시각입니다. (산동점 차량)</p>
+    <p style="margin:0 0 4px">도로 상황에 따라 도착 시간이 조금 달라질 수 있습니다. 차량 도착 3~5분 전에 미리 나와 주세요.</p>
+    <p style="margin:0">차량 시간 변경·문의는 학원으로 연락 주시면 안내드리겠습니다.</p>
+  </footer>
+</div>
+
+<script>
+const BUS_TRIPS = /*__BUS_TRIPS__*/[{"id":1,"bus":"green","stops":[["1:00","해마루초"],["1:04","동부초"],["1:08","원당초"],["방학중","방학중"],["1:00/1:05","해마루/중흥1"],["1:08","현진103동"],["1:11","더힐"],["1:14","우미1차cu"],["1:16","학원"]]},{"id":2,"bus":"black","stops":[["1:10","인덕4교시"],["1:15","신당초"],["방학중","방학중"],["1:00","중흥3차"],["1:02","중흥2차"],["1:05","우미3차"],["1:08","쌍용"],["1:11","골클"],["1:13","우미5차"],["1:17","학원"]]},{"id":3,"bus":"purple","stops":[["1:30","해마루초"],["1:33","중흥1차"],["1:36","현진103"],["1:38","현진108"],["1:43","학원"]]},{"id":4,"bus":"black","stops":[["1:33","학원"],["1:38","중흥3차"],["1:40","중흥2차"],["1:42","인덕5교시"],["1:44","우미3"],["1:50","학원"]]},{"id":5,"bus":"green","stops":[["1:35","학원"],["1:45","해마루초"],["1:49","동부초"],["1:54","우미1차"],["1:58","원당초"],["2:00","학원"]]},{"id":6,"bus":"purple","stops":[["1:50","학원"],["1:55","쌍용"],["1:57","신당초"],["2:00","우미5차"],["2:04","학원"]]},{"id":7,"bus":"black","stops":[["2:00","학원"],["2:03","골클(방학)"],["2:05","중흥3차"],["2:07","중흥2차"],["2:09","인덕초"],["2:11","우미3차"],["2:17","우미5차"],["2:20","학원"]]},{"id":8,"bus":"purple","stops":[["2:05","학원"],["2:10","우미1차"],["2:13","호반"],["2:17","쌍용"],["2:18","신당초"],["2:20","학원"]]},{"id":9,"bus":"green","stops":[["2:08","학원"],["2:13","중흥1차"],["2:18","해마루초"],["2:22","동부초"],["2:25","더힐"],["2:28","원당초"],["2:32","학원"]]},{"id":10,"bus":"purple","stops":[["2:25","학원"],["2:29","골클/우5"],["2:35","신당초"],["2:38","학원"]]},{"id":11,"bus":"black","stops":[["2:30","학원"],["2:33","중흥3차"],["2:35","중흥2차"],["2:37","인덕초"],["2:39","우미3차"],["2:45","우미5차"],["2:48","학원"]]},{"id":12,"bus":"green","stops":[["2:33","학원"],["2:38","현진정문"],["2:41","해마루초"],["2:45","동부초"],["2:48","양포/더힐"],["2:50","원당초"],["2:55","학원"]]},{"id":13,"bus":"purple","stops":[["2:40","학원"],["2:45","중흥1차"],["2:53","쌍용"],["2:58","신당초"],["3:00","학원"]]},{"id":14,"bus":"green","stops":[["2:55","학원"],["2:58","다이소(편의점)"],["3:04","우미1차"],["3:07","현진103동"],["3:10","동부초"],["3:12","더힐"],["3:15","원당초"],["3:20","학원"]]},{"id":15,"bus":"black","stops":[["3:00","학원"],["3:05","중흥3차"],["3:07","중흥2차"],["3:09","인덕초"],["3:12","우미3차"],["3:16","쌍용"],["3:18","신당초"],["3:21","우미5차"],["3:25","학원"]]},{"id":16,"bus":"purple","stops":[["3:05","학원"],["3:15","해마루초"],["3:18","중흥1차"],["3:21","호반"],["3:25","학원"]]},{"id":17,"bus":"purple","stops":[["3:30","학원"],["3:40","해마루초"],["3:44","중흥1차"],["3:47","우미1차"],["3:50","호반"],["3:55","학원"]]},{"id":18,"bus":"green","stops":[["3:30","학원"],["3:35","현진정문"],["3:40","숲은성"],["3:50","원당초"],["3:55","학원"]]},{"id":19,"bus":"black","stops":[["3:30","학원"],["3:35","중흥3차"],["3:38","중흥2차"],["3:40","인덕초"],["3:44","우미3차"],["3:48","쌍용/신당초"],["3:53","우미5차"],["3:57","학원"]]},{"id":20,"bus":"black","stops":[["4:00","학원"],["4:05","중흥3차"],["4:07","중흥2차"],["4:09","인덕초(병설)"],["4:13","우미3차"],["4:17","쌍용/신당초"],["4:22","우미5차"],["4:26","학원"]]},{"id":21,"bus":"green","stops":[["4:05","학원"],["4:15","보눔"],["4:20","옥계"],["4:25","늘푸른"],["4:35","학원"]]},{"id":22,"bus":"purple","stops":[["4:00","학원"],["4:10","해마루초"],["4:15","중흥1차"],["4:18","양포도서관"],["4:20","원당초"],["4:25","학원"]]},{"id":23,"bus":"black","stops":[["4:30","학원"],["4:35","중흥3차"],["4:37","중흥2차"],["4:39","인덕초"],["4:43","우미3차"],["4:47","쌍용/신당초"],["4:52","우미5차"],["4:55","학원"]]},{"id":24,"bus":"purple","stops":[["4:30","학원"],["4:40","해마루초"],["4:45","중흥1차"],["4:50","현진103동"],["4:55","더힐"],["5:00","학원"]]},{"id":25,"bus":"green","stops":[["4:40","학원"],["4:45","우미1차"],["4:48","호반"],["4:52","학원"]]},{"id":26,"bus":"green","stops":[["5:00","학원"],["5:10","해마루초"],["5:15","중흥1차"],["5:18","우미1차"],["5:21","호반"],["5:25","학원"]]},{"id":27,"bus":"black","stops":[["5:10","학원"],["5:13","우미5차"],["5:18","중흥3차"],["5:20","중흥2차"],["5:22","우미3차"],["5:28","학원"]]},{"id":28,"bus":"purple","stops":[["5:10","학원"],["5:13","골클"],["5:17","쌍용"],["5:20","학원"]]},{"id":29,"bus":"black","stops":[["5:35","학원"],["5:39","우미5차"],["5:44","중흥3차"],["5:46","중흥2차"],["5:48","우미3차"],["5:55","학원"]]},{"id":30,"bus":"purple","stops":[["5:35","학원"],["5:37","골클"],["5:40","쌍용"],["5:45","더힐 스쿨존"],["5:48","우미1차"],["5:50","호반"],["퇴근","퇴근"]]},{"id":31,"bus":"green","stops":[["5:35","학원"],["5:40","현진103"],["5:47","해마루초"],["5:53","중흥1차"],["6:02","학원"]]},{"id":32,"bus":"black","stops":[["6:10","학원"],["6:13","우미5차"],["6:15","골클"],["6:18","쌍용"],["6:21","중흥3차"],["6:25","중흥2차"],["6:30","우미3차"]]},{"id":33,"bus":"green","stops":[["6:10","학원"],["6:15","우미1차"],["6:17","호반 스쿨존"],["6:20","중흥1차"],["6:22","현진정문"],["6:27","해마루/우미스카이"],["6:33","양포도서관/더힐"]]},{"id":34,"bus":"black","stops":[["6:40","학원"],["시간미정","산동"],["시간미정","옥계"]]}];
+const QUICK_STOPS = /*__QUICK_STOPS__*/[{"label":"해마루초","keys":["해마루"]},{"label":"인덕초","keys":["인덕"]},{"label":"신당초","keys":["신당"]},{"label":"동부초","keys":["동부"]},{"label":"원당초","keys":["원당"]},{"label":"중흥1차","keys":["중흥1"]},{"label":"중흥2차","keys":["중흥2"]},{"label":"중흥3차","keys":["중흥3"]},{"label":"우미1차","keys":["우미1"]},{"label":"우미3차","keys":["우미3"]},{"label":"우미5차","keys":["우미5","우5"]},{"label":"쌍용","keys":["쌍용"]},{"label":"골클","keys":["골클"]},{"label":"호반","keys":["호반"]},{"label":"더힐","keys":["더힐"]},{"label":"현진103·정문","keys":["현진"]},{"label":"양포도서관","keys":["양포"]},{"label":"옥계·보눔·산동","keys":["옥계","보눔","늘푸른","산동"]}];
+const BUS_NAMES = /*__BUS_NAMES__*/{"black":"블랙 차량","purple":"퍼플 차량","green":"그린 차량"};
+const BUS_SHORT = { black: "블랙", purple: "퍼플", green: "그린" };
+
+const state = {
+  busColor: "all",
+  stop: null,
+  query: "",
+  view: "cards"
+};
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+/* "3:30", "3시 30분", "1530", "오후 3:30" 모두 같은 시간으로 봅니다 */
+function normTime(s) {
+  let t = String(s).toLowerCase().replace(/\s+/g, "").replace(/오전|오후|시|분|\./g, m => (m === "시" ? ":" : ""));
+  return t;
+}
+function isClock(t) { return /^\d{1,2}:\d{2}$/.test(t); }
+function toMinutes(t) {
+  const m = String(t).match(/(\d{1,2}):(\d{2})/);
+  if (!m) return 99999;
+  let h = parseInt(m[1], 10);
+  const min = parseInt(m[2], 10);
+  if (h < 12) h += 12;
+  return h * 60 + min;
+}
+function timeMatches(tm, q) {
+  const t = normTime(tm);
+  if (!q) return false;
+  if (t.includes(q)) return true;
+  if (/^\d{3,4}$/.test(q)) { // 330 -> 3:30
+    const h = q.slice(0, q.length - 2), mm = q.slice(-2);
+    if (t.includes(h + ":" + mm)) return true;
+  }
+  return false;
+}
+
+function stopLabel(trip, idx) {
+  const [tm, nm] = trip.stops[idx];
+  return { time: tm, name: nm };
+}
+
+function hitsOf(trip) {
+  const q = state.query;
+  const keys = state.stop ? state.stop.keys.map(k => k.toLowerCase()) : null;
+  const out = [];
+  trip.stops.forEach(([tm, nm], idx) => {
+    const nmLow = nm.toLowerCase();
+    let ok = true;
+    if (keys) ok = keys.some(k => nmLow.includes(k));
+    if (ok && q) ok = nmLow.includes(q) || timeMatches(tm, q);
+    if (ok && (keys || q)) out.push({ idx, tm, nm });
+  });
+  return out;
+}
+
+function renderChips() {
+  const el = document.getElementById("stopChips");
+  el.innerHTML = "";
+  const all = document.createElement("button");
+  all.className = "stop-chip" + (!state.stop ? " active" : "");
+  all.textContent = "전체 노선";
+  all.onclick = () => { state.stop = null; render(); };
+  el.appendChild(all);
+
+  QUICK_STOPS.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "stop-chip" + (state.stop && state.stop.label === s.label ? " active" : "");
+    b.textContent = s.label;
+    b.onclick = () => {
+      state.stop = (state.stop && state.stop.label === s.label) ? null : s;
+      render();
+    };
+    el.appendChild(b);
+  });
+}
+
+function render() {
+  document.querySelectorAll("[data-bus]").forEach(b => b.classList.toggle("active", b.dataset.bus === state.busColor));
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === state.view));
+
+  const cardsEl = document.getElementById("busResults");
+  const tableEl = document.getElementById("busTableWrap");
+  const titleEl = document.getElementById("resultTitle");
+
+  const q = state.query;
+  const stopName = state.stop ? state.stop.label : "";
+  let title;
+  if (stopName && q) title = `<span class="hl">${esc(stopName)}</span> · '<span class="hl">${esc(q)}</span>' 검색 결과`;
+  else if (stopName) title = `<span class="hl">${esc(stopName)}</span> 정류장 시간`;
+  else if (q) title = `'<span class="hl">${esc(q)}</span>' 검색 결과`;
+  else title = "전체 차량 시간표";
+
+  if (state.view === "table") {
+    titleEl.innerHTML = (stopName || q) ? `${title} <span class="sub">· 표에서 관련 칸 강조</span>` : title;
+    cardsEl.style.display = "none";
+    tableEl.style.display = "block";
+    renderTable();
+    return;
+  }
+  titleEl.innerHTML = title;
+  cardsEl.style.display = "grid";
+  tableEl.style.display = "none";
+  renderCards();
+}
+
+function renderCards() {
+  const resEl = document.getElementById("busResults");
+  const q = state.query;
+  const filtering = !!(state.stop || q);
+  const rows = [];
+
+  BUS_TRIPS.forEach(trip => {
+    if (state.busColor !== "all" && trip.bus !== state.busColor) return;
+    if (!filtering) {
+      rows.push({ trip, idx: 0, time: trip.stops[0][0], name: trip.stops[0][1] });
+      return;
+    }
+    hitsOf(trip).slice(0, 3).forEach(h => rows.push({ trip, idx: h.idx, time: h.tm, name: h.nm }));
+  });
+
+  rows.sort((a, b) => toMinutes(a.time) - toMinutes(b.time) || a.trip.id - b.trip.id);
+  document.getElementById("busCount").textContent = rows.length ? `${rows.length}건` : "";
+
+  resEl.innerHTML = "";
+  if (!rows.length) {
+    resEl.innerHTML = `<div class="empty">해당 조건의 차량 시간이 없어요.<br>다른 정류장을 누르거나 <b>전체</b>로 다시 확인해 주세요.</div>`;
+    return;
+  }
+
+  rows.forEach(({ trip, idx, time, name }) => {
+    const card = document.createElement("div");
+    card.className = "trip-card";
+    const routeHtml = trip.stops.map(([tm, nm], i) =>
+      `<span class="route-node ${filtering && i === idx ? "hit" : ""}">${esc(tm)} ${esc(nm)}</span>`
+    ).join("");
+
+    const label = filtering ? name : (name === "학원" ? "학원 출발" : name);
+    const noClock = !isClock(time);
+    card.innerHTML = `
+      <div class="trip-top">
+        <span class="bus-badge ${trip.bus}">${BUS_NAMES[trip.bus]}</span>
+        ${noClock
+          ? `<span class="trip-note">${esc(time)}</span><span class="trip-stop-name">${esc(name)}</span>`
+          : `<span class="trip-time">${esc(time)}</span><span class="trip-stop-name">${esc(label)}</span>`}
+      </div>
+      <div class="trip-route">${routeHtml}</div>
+    `;
+    resEl.appendChild(card);
+  });
+}
+
+function renderTable() {
+  const q = state.query;
+  const keys = state.stop ? state.stop.keys.map(k => k.toLowerCase()) : null;
+  const rows = BUS_TRIPS
+    .filter(t => state.busColor === "all" || t.bus === state.busColor)
+    .slice()
+    .sort((a, b) => toMinutes(a.stops[0][0]) - toMinutes(b.stops[0][0]) || a.id - b.id);
+
+  document.getElementById("busCount").textContent = `${rows.length}개 노선`;
+  const maxCols = Math.max(...rows.map(r => r.stops.length));
+
+  let html = `<table class="full-table"><tbody>`;
+  rows.forEach(trip => {
+    html += `<tr class="row-${trip.bus}"><td class="cell-bus-tag">${BUS_SHORT[trip.bus]}</td>`;
+    for (let i = 0; i < maxCols; i++) {
+      if (i < trip.stops.length) {
+        const [tm, nm] = trip.stops[i];
+        const nmLow = nm.toLowerCase();
+        const hit = (keys && keys.some(k => nmLow.includes(k))) || (q && (nmLow.includes(q) || timeMatches(tm, q)));
+        html += `<td class="${hit ? "hit" : ""}"><span class="cell-time">${esc(tm)}</span><span class="cell-stop">${esc(nm)}</span></td>`;
+      } else {
+        html += `<td></td>`;
+      }
+    }
+    html += `</tr>`;
+  });
+  html += `</tbody></table>`;
+  document.getElementById("busTableWrap").innerHTML = html;
+}
+
+document.querySelectorAll("[data-bus]").forEach(btn => {
+  btn.onclick = () => { state.busColor = btn.dataset.bus; render(); };
+});
+document.querySelectorAll("[data-view]").forEach(btn => {
+  btn.onclick = () => { state.view = btn.dataset.view; render(); };
+});
+document.getElementById("busSearch").addEventListener("input", e => {
+  state.query = e.target.value.trim().replace(/\s+/g, "");
+  render();
+});
+
+renderChips();
+render();
+</script>
+</body>
+</html>

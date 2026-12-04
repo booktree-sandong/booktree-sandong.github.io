@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="책나무 차량 시간표">
+  <rect width="512" height="512" rx="113" fill="#2D5A3D"/>
+  <rect x="102" y="133" width="308" height="236" rx="36" fill="#ffffff"/>
+  <rect x="133" y="171" width="123" height="105" rx="13" fill="#2D5A3D"/>
+  <rect x="281" y="171" width="97" height="105" rx="13" fill="#2D5A3D"/>
+  <circle cx="189" cy="343" r="38" fill="#2D5A3D"/><circle cx="189" cy="343" r="17" fill="#ffffff"/>
+  <circle cx="323" cy="343" r="38" fill="#2D5A3D"/><circle cx="323" cy="343" r="17" fill="#ffffff"/>
+</svg>
